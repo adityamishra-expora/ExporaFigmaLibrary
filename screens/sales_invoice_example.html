@@ -2,10 +2,9 @@
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>Sales Invoice – TAEXP25260086</title>
+  <title>Invoice – INV/25-26/0086</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ── Page shell ── */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: #D1D5DB;
@@ -17,214 +16,254 @@
       gap: 32px;
     }
 
-    /* ── A4 paper ── */
+    /* ── Entity-conditional visibility ── */
+    body.entity-in .ae-only,
+    body.entity-in .lk-only { display: none !important; }
+    body.entity-ae .in-only,
+    body.entity-ae .lk-only { display: none !important; }
+    body.entity-lk .in-only,
+    body.entity-lk .ae-only { display: none !important; }
+
+    body:not(.entity-ae) .ae-only-tr { display: none !important; }
+    body:not(.entity-lk) .lk-only-tr { display: none !important; }
+    body:not(.entity-ae) .ae-disc    { display: none !important; }
+
+    /* ── Status + Entity switcher bar ── */
+    .status-bar {
+      width: 794px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .status-bar-label {
+      font-size: 12px; font-weight: 600; color: #4A5568;
+      white-space: nowrap; flex-shrink: 0; min-width: 52px;
+    }
+    .status-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 5px 14px; border-radius: 20px; border: 1.5px solid transparent;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      font-family: 'Inter', sans-serif; transition: all 0.15s ease;
+      line-height: 18px;
+    }
+    .pill-draft         { background:#F7FAFC; color:#718096; border-color:#CBD5E0; }
+    .pill-draft.active  { background:#718096; color:#fff;    border-color:#718096; }
+    .pill-pending         { background:#FFFBEB; color:#B45309; border-color:#FCD34D; }
+    .pill-pending.active  { background:#F59E0B; color:#fff;    border-color:#F59E0B; }
+    .pill-approved         { background:#F0FFF4; color:#276749; border-color:#9AE6B4; }
+    .pill-approved.active  { background:#38A169; color:#fff;    border-color:#38A169; }
+    .pill-rejected         { background:#FFF5F5; color:#C53030; border-color:#FEB2B2; }
+    .pill-rejected.active  { background:#E53E3E; color:#fff;    border-color:#E53E3E; }
+
+    /* Entity pills */
+    .entity-pills { display: flex; gap: 8px; }
+    .epill {
+      padding: 5px 16px; border-radius: 20px; border: 1.5px solid #CBD5E0;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      font-family: 'Inter', sans-serif; transition: all 0.15s ease;
+      line-height: 18px; background: #F7FAFC; color: #4A5568;
+    }
+    .epill.active         { background: #4F46E5; color: #fff; border-color: #4F46E5; }
+    .epill:hover:not(.active) { background: #EEF2FF; border-color: #818CF8; color: #4338CA; }
+
+    /* ── A4 page shell ── */
     .page {
       width: 794px;
       background: #fff;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
       padding: 48px 44px 40px 44px;
       position: relative;
+      overflow: hidden;
+      clip-path: inset(0);
       font-family: 'Inter', sans-serif;
     }
+    .page-shadow { filter: drop-shadow(0 4px 20px rgba(0,0,0,0.18)); }
 
-    /* ── Fixed header (rendered statically at top of each page) ── */
+    /* ── Watermark ── */
+    .watermark {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 50;
+      overflow: hidden; clip-path: inset(0);
+    }
+    .watermark span {
+      font-family: 'Inter', sans-serif;
+      font-size: 62px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      white-space: nowrap; user-select: none;
+      transform: rotate(-40deg); opacity: 0.22;
+    }
+    .watermark.wm-draft span   { color: #4A5568; }
+    .watermark.wm-pending span { color: #D97706; }
+    .watermark.hidden { display: none; }
+
+    /* ── Doc header ── */
     .doc-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #EDF2F7;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 8px; padding-bottom: 4px;
     }
-    .doc-title-line { font-weight: 700; font-size: 20px; color: #1A202C; }
-    .doc-date-line  { font-weight: 500; font-size: 14px; color: #4A5568; margin-top: 4px; }
-    .doc-logo-block { text-align: right; }
-    .doc-logo-name  { font-size: 18px; font-weight: 800; color: #1B2A6B; letter-spacing: 0.08em; }
-    .doc-entity     { font-size: 13px; color: #4A5568; font-weight: 500; margin-top: 2px; }
-    .logo-x         { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
-    .logo-x svg     { width: 20px; height: 20px; color: #1B2A6B; }
+    .doc-title   { font-weight: 700; font-size: 20px; color: #1A202C; line-height: 22px; }
+    .doc-date    { font-weight: 500; font-size: 14px; color: #4A5568; margin-top: 6px; white-space: nowrap; }
+    .logo-block  { text-align: right; }
+    .entity-name { font-size: 14px; color: #4A5568; font-weight: 500; margin-top: 6px; white-space: nowrap; }
 
-    /* ── Lavender ID bar ── */
+    /* ── Invoice number bar ── */
     .order-heading {
-      background-color: #DBE0FC;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background-color: #DBE0FC; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .order-number { color: #1A202C; font-size: 15px; font-weight: 700; line-height: 18px; }
-    .ref-id       { color: #1A202C; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; }
+    .order-number { color: #1A202C; font-size: 16px; font-weight: 700; line-height: 18px; }
+    .ref-id       { color: #1A202C; font-size: 15px; font-weight: 600; line-height: 22px; white-space: nowrap; }
 
-    /* ── Invoice meta row ── */
-    .invoice-meta {
-      display: flex;
-      justify-content: space-between;
-      border: 1px solid #EDF2F7;
-      border-top: none;
-      padding: 8px 12px;
-      background-color: #FAFAFA;
-    }
-    .invoice-meta-cell { display: flex; flex-direction: column; }
-    .meta-label {
-      color: #718096; font-size: 9px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px;
-    }
-    .meta-value { color: #1A202C; font-size: 11px; font-weight: 600; line-height: 16px; }
-
-    /* ── Address block ── */
-    .address-wrapper { border: 1px solid #EDF2F7; border-top: none; padding: 12px; }
-    .address-row {
-      display: flex;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid #EDF2F7;
-    }
+    /* ── Address + meta wrapper ── */
+    .address-wrapper { border: 1px solid #EDF2F7; border-top: none; }
+    .address-row { display: flex; padding: 12px; border-bottom: 1px solid #EDF2F7; }
     .address-col { flex: 1; margin-right: 20px; }
     .address-col:last-child { margin-right: 0; }
-    .addr-type  { color: #344054; font-size: 11px; font-weight: 600; margin-bottom: 4px; }
-    .addr-text  { color: #1A202C; font-size: 11px; font-weight: 300; line-height: 18px; }
-    .addr-bold  { font-weight: 600; }
-    .info-row   { display: flex; gap: 32px; }
-    .info-cell  { display: flex; flex-direction: column; }
-    .info-type  { color: #718096; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
-    .info-val   { color: #1A202C; font-size: 11px; font-weight: 300; }
+    .addr-type { color: #344054; font-size: 12px; font-weight: 600; margin-bottom: 4px; line-height: 14px; }
+    .addr-text { color: #1A202C; font-size: 12px; font-weight: 100; line-height: 18px; }
+    .addr-bold { color: #1A202C; font-size: 12px; font-weight: 600; line-height: 12px; }
+
+    /* 3×3 Meta grid */
+    .meta-grid {
+      padding: 10px 12px; display: grid;
+      grid-template-columns: 1fr 1fr 1fr; row-gap: 10px;
+    }
+    .mg-item  { padding: 2px 8px 2px 0; }
+    .mg-label { color: #718096; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+    .mg-value { color: #1A202C; font-size: 12px; font-weight: 100; line-height: 16px; }
 
     /* ── Product table ── */
-    .product-table-wrap { margin-top: 16px; }
-    table { width: 100%; border: 1px solid #EDF2F7; border-collapse: collapse; }
-    thead { background-color: #DBE0FC; }
-    th {
-      font-size: 11px; color: #1A202C; font-weight: 600;
-      line-height: 15px; padding: 9px 10px; text-align: left;
+    .product-table-wrap { margin-top: 20px; }
+    table.products {
+      width: 100%; border: 1px solid #EDF2F7;
+      border-collapse: collapse; table-layout: fixed;
     }
-    th.r { text-align: right; }
-    td {
+    table.products thead { background-color: #DBE0FC; text-align: left; }
+    table.products th {
+      font-size: 10px; color: #1A202C; font-weight: 600;
+      line-height: 13px; padding: 8px 6px;
+      white-space: nowrap; overflow: hidden; vertical-align: middle;
+    }
+    table.products th.r { text-align: right; }
+    table.products th.c { text-align: center; }
+    table.products td {
       font-size: 11px; color: #2D3748; font-weight: 300;
-      line-height: 16px; padding: 10px; border: 1px solid #EDF2F7;
+      line-height: 15px; padding: 8px 6px; border: 1px solid #EDF2F7;
+      vertical-align: middle;
     }
-    td.r  { text-align: right; }
-    td.c  { text-align: center; }
-    tfoot td { font-size: 11px; padding: 8px 10px; border: 1px solid #EDF2F7; }
-    .tfoot-label { text-align: right; font-weight: 600; color: #4A5568; }
-    .tfoot-total { text-align: right; font-weight: 700; font-size: 13px; color: #1A202C; white-space: nowrap; }
-    .tfoot-sub   { text-align: right; font-weight: 600; color: #4A5568; font-size: 11px; white-space: nowrap; }
+    table.products td.desc { word-break: break-word; max-width: 0; vertical-align: top; }
+    table.products td.r { text-align: right; white-space: nowrap; }
+    table.products td.c { text-align: center; white-space: nowrap; }
+    table.products tfoot td {
+      font-size: 11px; padding: 8px 6px; border: 1px solid #EDF2F7; vertical-align: middle;
+    }
+
+    /* ── Total in words ── */
+    .tiw-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: transparent; padding: 9px 10px; gap: 16px;
+      border: 1px solid #EDF2F7; border-top: none;
+    }
+    .tiw-label { font-size: 10px; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; flex-shrink: 0; }
+    .tiw-text  { font-size: 12px; font-weight: 600; color: #1A202C; font-style: italic; line-height: 16px; text-align: right; }
 
     /* ── Remark boxes ── */
-    .remarks-info { border-radius: 4px; border: 1px solid #EDF2F7; margin-bottom: 12px; }
-    .remarks-heading {
-      background-color: #EDF2F7; color: #1A202C; font-size: 11px;
-      font-weight: 600; line-height: 14px; padding: 7px 10px;
-    }
-    .remarks-body  { padding: 8px 10px; }
-    .remarks-text  { color: #2D3748; font-size: 11px; font-weight: 300; line-height: 18px; }
-    .remarks-italic{ font-style: italic; font-weight: 600; color: #2D3748; font-size: 12px; }
-
-    /* ── Items in total / words row ── */
-    .items-line { padding: 4px 0 8px 0; font-size: 11px; color: #4A5568; }
-    .items-line strong { color: #1A202C; }
+    .remarks-info { border-radius: 4px; border: 1px solid #EDF2F7; margin-top: 12px; }
+    .remarks-heading { background-color: #EDF2F7; color: #1A202C; font-size: 12px; font-weight: 600; line-height: 14px; padding: 8px; }
+    .remarks-body   { padding: 8px; }
+    .remarks-text   { color: #2D3748; font-size: 12px; font-weight: 300; line-height: 18px; }
 
     /* ── Bank details ── */
-    .bank-row { display: flex; gap: 24px; padding: 8px 10px; }
-    .bank-cell {}
-    .bank-type  { color: #344054; font-size: 10px; font-weight: 600; margin-bottom: 2px; }
-    .bank-val   { color: #1A202C; font-size: 11px; font-weight: 300; }
+    .bank-grid { width: 100%; border-collapse: collapse; }
+    .bank-gcell { padding: 8px; border-right: 1px solid #EDF2F7; vertical-align: top; }
+    .bank-gcell:last-child { border-right: none; }
+    .bank-label { color: #344054; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .bank-val   { color: #1A202C; font-size: 12px; font-weight: 400; }
 
     /* ── T&C ── */
-    .tc-line { margin-bottom: 7px; font-size: 11px; line-height: 16px; }
+    .tc-line { margin-bottom: 8px; font-size: 12px; line-height: 16px; }
     .tc-bold { font-weight: 600; color: #2D3748; }
-    .tc-text { font-weight: 300; color: #2D3748; }
+    .tc-rest { font-weight: 200; color: #2D3748; font-size: 13px; line-height: 16px; }
 
     /* ── Signatory ── */
     .sig-table { width: 100%; border-collapse: collapse; }
-    .sig-cell { width: 50%; padding: 12px; vertical-align: top; }
+    .sig-cell  { width: 50%; padding: 12px; vertical-align: top; }
     .sig-label { font-size: 10px; font-weight: 600; color: #718096; }
-    .sig-name  { margin-top: 4px; font-size: 11px; font-weight: 400; color: #2D3748; }
+    .sig-name  { margin-top: 5px; font-size: 12px; font-weight: 400; color: #2D3748; }
 
-    /* ── Page footer bar ── */
-    .page-footer {
-      border-top: 1px solid #EDF2F7; margin-top: 20px;
-      padding-top: 8px; display: flex; justify-content: space-between;
-    }
-    .page-footer p { font-size: 9.5px; color: #718096; }
+    /* ── Page footer ── */
+    .page-footer { display: flex; justify-content: space-between; padding-top: 8px; }
+    .page-footer p { font-size: 12px; color: #4A5568; font-weight: 400; line-height: normal; white-space: nowrap; }
 
-    /* ── Reg footer (page 2 bottom) ── */
-    .reg-footer { display: flex; gap: 28px; margin-bottom: 16px; }
-    .reg-item {}
-    .reg-label { font-size: 9px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.04em; }
-    .reg-val   { font-size: 10px; color: #374151; font-weight: 500; }
-
-    /* ── Page 2 label ── */
-    .page2-label {
-      font-size: 9px; font-weight: 700; color: #9CA3AF;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      text-align: center; margin-bottom: 16px;
-      padding-bottom: 10px; border-bottom: 1px solid #EDF2F7;
-    }
+    /* ── Reg footer ── */
+    .reg-footer { display: flex; width: 100%; justify-content: space-between; padding: 8px 0 12px 0; }
+    .reg-label  { font-size: 12px; font-weight: 600; color: #344054; line-height: 14px; margin-bottom: 2px; }
+    .reg-val    { font-size: 12px; color: #1A202C; font-weight: 100; line-height: 18px; }
   </style>
 </head>
-<body>
+<body class="entity-in">
 
-<!-- ═══════════════════════════════════════════
+<!-- ── Status + Entity Switcher ── -->
+<div class="status-bar">
+  <div class="status-row">
+    <span class="status-bar-label">Status:</span>
+    <div class="status-pills">
+      <button class="pill pill-draft active"    onclick="setStatus('draft')">Draft</button>
+      <button class="pill pill-pending"         onclick="setStatus('pending_approval')">Pending Approval</button>
+      <button class="pill pill-approved"        onclick="setStatus('approved')">Approved</button>
+      <button class="pill pill-rejected"        onclick="setStatus('rejected')">Rejected</button>
+    </div>
+  </div>
+  <div class="status-row">
+    <span class="status-bar-label">Entity:</span>
+    <div class="entity-pills">
+      <button class="epill epill-in active" onclick="setEntity('in')">India (IN)</button>
+      <button class="epill epill-ae"        onclick="setEntity('ae')">UAE (AE)</button>
+      <button class="epill epill-lk"        onclick="setEntity('lk')">Sri Lanka (LK)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================================
      PAGE 1
-═══════════════════════════════════════════ -->
+=========================================== -->
+<div class="page-shadow">
 <div class="page">
+  <div class="watermark wm-draft" id="wm1"><span>DRAFT</span></div>
 
-  <!-- Fixed header (page 1) -->
+  <!-- Header -->
   <div class="doc-header">
     <div>
-      <div class="doc-title-line">Sales Invoice</div>
-      <div class="doc-date-line">Invoice Date: 17-Mar-26</div>
+      <div class="doc-title">Invoice</div>
+      <div class="doc-date">Date: 17-Mar-26</div>
     </div>
-    <div class="doc-logo-block">
-      <div class="logo-x">
-        <svg viewBox="0 0 22 22" fill="none"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
-        <span class="doc-logo-name">EXPORA</span>
+    <div class="logo-block">
+      <div style="display:flex;align-items:center;justify-content:flex-end;">
+        <img src="https://expora-rfq.s3.ap-south-1.amazonaws.com/expora_logo.png" style="height:28px;" />
       </div>
-      <div class="doc-entity">Tradearch Market Platforms Ltd.</div>
+      <div class="entity-name">Tradearch Market Platforms Ltd.</div>
     </div>
   </div>
 
-  <!-- Lavender ID bar -->
+  <!-- Invoice Number Bar -->
   <div class="order-heading">
-    <div class="order-number">Invoice No: TAEXP25260086</div>
+    <div class="order-number">INV/25-26/0086</div>
     <div class="ref-id">Ref PO: 4148</div>
   </div>
 
-  <!-- Invoice meta row -->
-  <div class="invoice-meta">
-    <div class="invoice-meta-cell">
-      <div class="meta-label">Invoice Date</div>
-      <div class="meta-value">17-Mar-26</div>
-    </div>
-    <div class="invoice-meta-cell">
-      <div class="meta-label">Terms</div>
-      <div class="meta-value">Advance</div>
-    </div>
-    <div class="invoice-meta-cell">
-      <div class="meta-label">Due Date</div>
-      <div class="meta-value">17-Mar-26</div>
-    </div>
-    <div class="invoice-meta-cell">
-      <div class="meta-label">P.O. #</div>
-      <div class="meta-value">4148</div>
-    </div>
-    <div class="invoice-meta-cell">
-      <div class="meta-label">Final Destination</div>
-      <div class="meta-value">Maharashtra (27)</div>
-    </div>
-    <div class="invoice-meta-cell">
-      <div class="meta-label">Inco Terms</div>
-      <div class="meta-value">FOR</div>
-    </div>
-    <div class="invoice-meta-cell">
-      <div class="meta-label">Vehicle No</div>
-      <div class="meta-value">MH30AB4723</div>
-    </div>
-  </div>
-
-  <!-- Seller / Buyer / Ship To -->
+  <!-- Address Block + Meta Grid -->
   <div class="address-wrapper">
+
+    <!-- Seller / Buyer / Ship To -->
     <div class="address-row">
       <div class="address-col">
         <div class="addr-type">SELLER</div>
@@ -233,19 +272,18 @@
           C-301, Neelkanth Business Park, Sadguru<br/>
           Nagar, Vidyavihar West, Mumbai-400086,<br/>
           Maharashtra, India.<br/>
-          <span class="addr-bold">GSTIN</span> - 27AAWCA1979P1ZJ<br/>
-          <span class="addr-bold">FSSAI</span> - 11522998001279
+          <span id="seller-extra"><span class="addr-bold">GSTIN</span> - 27AAWCA1979P1ZJ<br/><span class="addr-bold">FSSAI</span> - 11522998001279</span>
         </div>
       </div>
       <div class="address-col">
-        <div class="addr-type">BUYER (BILL TO)</div>
+        <div class="addr-type">BUYER</div>
         <div class="addr-text">
           <span class="addr-bold">Agri Business Corporation,</span><br/>
           Plot No. 42, Sector S.F. block C galla no.3,<br/>
           New Monda Market CIDCO,<br/>
           Nanded, 431603 Maharashtra,<br/>
           India.<br/>
-          <span class="addr-bold">GSTIN</span> - 27ABDFA7022N1ZC
+          <span id="buyer-extra"><span class="addr-bold">GSTIN</span> - 27ABDFA7022N1ZC</span>
         </div>
       </div>
       <div class="address-col">
@@ -259,88 +297,149 @@
         </div>
       </div>
     </div>
-    <div class="info-row">
-      <div class="info-cell">
-        <div class="info-type">ATTN</div>
-        <div class="info-val">Mr. Ram Jha</div>
+
+    <!-- Meta Grid 3×3 -->
+    <div class="meta-grid">
+      <!-- Row 1 -->
+      <div class="mg-item">
+        <div class="mg-label">ATTN</div>
+        <div class="mg-value">Mr. Ram Jha</div>
       </div>
-      <div class="info-cell">
-        <div class="info-type">PAYMENT TERMS</div>
-        <div class="info-val">Advance</div>
+      <div class="mg-item">
+        <div class="mg-label">PAYMENT TERMS</div>
+        <div class="mg-value">100% Advance Before Dispatch</div>
       </div>
-      <div class="info-cell">
-        <div class="info-type">INCO TERMS</div>
-        <div class="info-val">FOR</div>
+      <div class="mg-item">
+        <div class="mg-label">INCO TERMS</div>
+        <div class="mg-value">FOR</div>
       </div>
-      <div class="info-cell">
-        <div class="info-type">CURRENCY</div>
-        <div class="info-val">INR</div>
+      <!-- Row 2 -->
+      <div class="mg-item">
+        <div class="mg-label">CURRENCY</div>
+        <div class="mg-value" id="mg-currency">INR</div>
+      </div>
+      <div class="mg-item">
+        <div class="mg-label">PORT OF LOADING</div>
+        <div class="mg-value">JNPT, Nhava Sheva</div>
+      </div>
+      <div class="mg-item">
+        <div class="mg-label">PORT OF DISCHARGE</div>
+        <div class="mg-value">Nanded ICD</div>
+      </div>
+      <!-- Row 3 -->
+      <div class="mg-item">
+        <div class="mg-label">VEHICLE NO.</div>
+        <div class="mg-value">MH30AB4723</div>
+      </div>
+      <div class="mg-item">
+        <div class="mg-label">BROKER NAME</div>
+        <div class="mg-value">Ramesh Traders</div>
+      </div>
+      <!-- R3C3: conditional per entity -->
+      <div class="mg-item">
+        <div class="mg-label" id="mg-r3c3-label">GST TREATMENT</div>
+        <div class="mg-value" id="mg-r3c3-value">Registered Business – Regular</div>
       </div>
     </div>
-  </div>
 
-  <!-- Product table -->
+  </div><!-- /address-wrapper -->
+
+  <!-- Product Table — 11 columns (#, Desc, HSN, DelDate, Qty, UOM, UnitPrice, [Disc% AE], Tax%, TaxAmt, Total) -->
   <div class="product-table-wrap">
-    <table>
+    <table class="products">
+      <colgroup>
+        <col id="col1"  style="width:3%;"/>
+        <col id="col2"  style="width:20%;"/>
+        <col id="col3"  style="width:9%;"/>
+        <col id="col4"  style="width:13%;"/>
+        <col id="col5"  style="width:10%;"/>
+        <col id="col6"  style="width:5%;"/>
+        <col id="col7"  style="width:10%;"/>
+        <col id="col8"  class="ae-disc" style="width:0%;"/>
+        <col id="col9"  style="width:5%;"/>
+        <col id="col10" style="width:9%;"/>
+        <col id="col11" style="width:16%;"/>
+      </colgroup>
       <thead>
         <tr>
-          <th style="width:26px;">#</th>
+          <th class="c">#</th>
           <th>Product Description</th>
-          <th>HSN Code</th>
-          <th>Delivery Date</th>
+          <th class="c">HSN Code</th>
+          <th class="c">Delivery Date</th>
           <th class="r">Quantity</th>
-          <th>UOM</th>
+          <th class="c">UOM</th>
           <th class="r">Unit Price</th>
-          <th class="r">GST%</th>
-          <th class="r">GST (INR)</th>
-          <th class="r">Total (INR)</th>
+          <th class="r ae-disc">Disc%</th>
+          <th class="r" id="th-tax-pct">GST%</th>
+          <th class="r" id="th-tax-amt">GST (INR)</th>
+          <th class="r" id="th-total">Total (INR)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td class="c">1</td>
-          <td>Pigeon Peas - Whole<br/><span style="font-size:10px;color:#718096;">521 BAGS</span></td>
+          <td class="desc">Pigeon Peas - Whole<br/><span style="font-size:10px;color:#718096;">521 BAGS</span></td>
           <td class="c">07136000</td>
           <td class="c">20-Mar-26</td>
           <td class="r">25,340.00</td>
-          <td>Kgs</td>
+          <td class="c">Kgs</td>
           <td class="r">42.00</td>
-          <td class="r">0</td>
-          <td class="r">—</td>
-          <td class="r">10,64,280.00</td>
+          <td class="r ae-disc" id="td-disc">0%</td>
+          <td class="r" id="td-tax-pct">0</td>
+          <td class="r" id="td-tax-amt">0</td>
+          <td class="r" id="td-total">10,64,280.00</td>
         </tr>
       </tbody>
       <tfoot>
+        <!-- Total row: explicit cells for all 11 cols -->
         <tr>
-          <td colspan="4" class="tfoot-label">Total</td>
+          <td colspan="4" style="text-align:right;font-weight:600;color:#4A5568;">Total</td>
           <td class="r" style="font-weight:600;">25,340.00</td>
-          <td></td><td></td><td></td>
-          <td class="r" style="font-weight:600;">INR —</td>
-          <td class="r" style="font-weight:600;">INR 10,64,280.00</td>
+          <td class="c"></td>
+          <td class="r"></td>
+          <td class="r ae-disc"></td>
+          <td class="r"></td>
+          <td class="r" style="font-weight:600;" id="tfoot-total-taxamt">INR 0</td>
+          <td class="r" style="font-weight:600;" id="tfoot-total-val">INR 10,64,280.00</td>
         </tr>
+        <!-- Sub Total -->
         <tr>
-          <td colspan="9" class="tfoot-label" style="font-size:11px;">Sub Total</td>
-          <td class="tfoot-sub">INR 10,64,280.00</td>
+          <td colspan="10" style="text-align:right;font-weight:600;color:#4A5568;">Sub Total</td>
+          <td style="text-align:right;font-weight:600;white-space:nowrap;" id="tfoot-subtotal">INR 10,64,280.00</td>
         </tr>
+        <!-- Discount -->
         <tr>
-          <td colspan="9" class="tfoot-label" style="font-size:12px;font-weight:700;color:#1A202C;">Total with GST</td>
-          <td class="tfoot-total">INR 10,64,280.00</td>
+          <td colspan="10" style="text-align:right;font-weight:600;color:#4A5568;">Discount (1%)</td>
+          <td style="text-align:right;font-weight:600;white-space:nowrap;" id="tfoot-discount">− INR 10,642.80</td>
+        </tr>
+        <!-- Shipping Charges [LK only] -->
+        <tr class="lk-only-tr">
+          <td colspan="10" style="text-align:right;font-weight:600;color:#4A5568;">Shipping Charges</td>
+          <td style="text-align:right;font-weight:600;white-space:nowrap;" id="tfoot-shipping">+ LKR 25,000.00</td>
+        </tr>
+        <!-- VAT [AE only] -->
+        <tr class="ae-only-tr">
+          <td colspan="10" style="text-align:right;font-weight:600;color:#4A5568;">VAT (5%)</td>
+          <td style="text-align:right;font-weight:600;white-space:nowrap;" id="tfoot-vat">+ AED 21,122.24</td>
+        </tr>
+        <!-- Adjustment -->
+        <tr>
+          <td colspan="10" style="text-align:right;font-weight:600;color:#4A5568;">Adjustment (+)</td>
+          <td style="text-align:right;font-weight:600;white-space:nowrap;" id="tfoot-adj">+ INR 362.80</td>
+        </tr>
+        <!-- Grand Total -->
+        <tr>
+          <td colspan="10" style="text-align:right;font-weight:700;font-size:12px;color:#1A202C;" id="tfoot-grand-label">Total with GST</td>
+          <td style="text-align:right;font-weight:700;font-size:12px;white-space:nowrap;" id="tfoot-grand-val">INR 10,54,000.00</td>
         </tr>
       </tfoot>
     </table>
   </div>
 
-  <br/>
-
-  <!-- Items in Total -->
-  <div class="items-line">Items in Total: <strong>25,340.00</strong></div>
-
-  <!-- Total in Words -->
-  <div class="remarks-info">
-    <div class="remarks-heading">Total In Words</div>
-    <div class="remarks-body">
-      <span class="remarks-italic">Indian Rupee Ten Lakh Sixty-Four Thousand Two Hundred Eighty Only</span>
-    </div>
+  <!-- Total In Words -->
+  <div class="tiw-row">
+    <span class="tiw-label">Total In Words</span>
+    <span class="tiw-text" id="tiw-text">Indian Rupee Ten Lakh Fifty-Four Thousand Only</span>
   </div>
 
   <!-- Notes -->
@@ -351,66 +450,82 @@
     </div>
   </div>
 
-  <br/>
-
   <!-- Bank Details -->
   <div class="remarks-info">
     <div class="remarks-heading">Bank Details</div>
-    <div class="bank-row">
-      <div class="bank-cell"><div class="bank-type">BANK NAME</div><div class="bank-val">Canara Bank</div></div>
-      <div class="bank-cell"><div class="bank-type">ACCOUNT TYPE</div><div class="bank-val">OD Account</div></div>
-      <div class="bank-cell"><div class="bank-type">ACCOUNT NO.</div><div class="bank-val">125003231886</div></div>
-      <div class="bank-cell"><div class="bank-type">IFSC CODE</div><div class="bank-val">CNRB0001589</div></div>
-      <div class="bank-cell"><div class="bank-type">SWIFT CODE</div><div class="bank-val">CNRBINBBBFD</div></div>
-    </div>
+    <table class="bank-grid">
+      <tr>
+        <td class="bank-gcell">
+          <div class="bank-label">Bank Name</div>
+          <div class="bank-val">Canara Bank</div>
+        </td>
+        <td class="bank-gcell">
+          <div class="bank-label">Account Type</div>
+          <div class="bank-val">OD Account</div>
+        </td>
+        <td class="bank-gcell">
+          <div class="bank-label">Account No.</div>
+          <div class="bank-val">125003231886</div>
+        </td>
+        <td class="bank-gcell">
+          <div class="bank-label">IFSC Code</div>
+          <div class="bank-val">CNRB0001589</div>
+        </td>
+        <td class="bank-gcell">
+          <div class="bank-label">Swift Code</div>
+          <div class="bank-val">CNRBINBBBFD</div>
+        </td>
+      </tr>
+    </table>
   </div>
 
-  <!-- Page footer -->
+  <!-- Page 1 Footer -->
+  <hr style="width:100%; border:none; border-top:1px solid #EDF2F7; margin:20px 0 8px 0;">
   <div class="page-footer">
-    <p>This is a computer-generated document. No signature is required.</p>
+    <p>This is a computer - generated document. No signature is required.</p>
     <p>Page 1 of 2</p>
   </div>
 
 </div><!-- /page 1 -->
+</div><!-- /page-shadow 1 -->
 
 
-<!-- ═══════════════════════════════════════════
+<!-- ===========================================
      PAGE 2
-═══════════════════════════════════════════ -->
-<div class="page">
+=========================================== -->
+<div class="page-shadow">
+<div class="page" style="display:flex;flex-direction:column;min-height:1050px;">
+  <div class="watermark wm-draft" id="wm2"><span>DRAFT</span></div>
 
-  <!-- Header page 2: logo only -->
+  <!-- Header page 2 -->
   <div class="doc-header">
     <div></div>
-    <div class="doc-logo-block">
-      <div class="logo-x">
-        <svg viewBox="0 0 22 22" fill="none"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
-        <span class="doc-logo-name">EXPORA</span>
+    <div class="logo-block">
+      <div style="display:flex;align-items:center;justify-content:flex-end;">
+        <img src="https://expora-rfq.s3.ap-south-1.amazonaws.com/expora_logo.png" style="height:28px;" />
       </div>
-      <div class="doc-entity">Tradearch Market Platforms Ltd.</div>
+      <div class="entity-name">Tradearch Market Platforms Ltd.</div>
     </div>
   </div>
 
   <!-- Terms & Conditions -->
-  <div class="remarks-info" style="margin-bottom:16px;">
+  <div class="remarks-info" style="margin-bottom:8px; margin-top:0;">
     <div class="remarks-heading">Terms &amp; Conditions</div>
     <div class="remarks-body">
-      <div class="tc-line"><span class="tc-bold">GENERAL CONDITIONS:</span> <span class="tc-text">All orders placed with the Seller are subject to these conditions and no other conditions shall apply, including those appearing in the Client's purchase order. The Seller and the Client will be referred to as the "Parties".</span></div>
-      <div class="tc-line"><span class="tc-bold">PRODUCTS:</span> <span class="tc-text">Products presented in the Seller's catalogs or prospectus can be subject to modifications without prior notice due to technical or regulatory changes.</span></div>
-      <div class="tc-line"><span class="tc-bold">ORDERS:</span> <span class="tc-text">Any purchase order from the Client is subject to a confirmation notice from the Seller. If no claim or change is requested within eight days from this notice, the buyer will be deemed to accept all of our general terms and conditions as well as specific terms of the offer. Any cancellation of a purchase order or of an accepted offer will be subject to cancellation fees representing 50% of the total price of said order.</span></div>
-      <div class="tc-line"><span class="tc-bold">DELIVERY:</span> <span class="tc-text">Delivery Lead Time would be calculated from the date of receipt of Advance/Letter of Credit as per Payment Terms. The Seller will endeavor to meet the estimated delivery times, but cannot accept any liability whatsoever for failure to do so. Risk of loss or of damage to any goods passes to the Client as per transfer of Title and Risk as per Incoterms agreed.</span></div>
-      <div class="tc-line"><span class="tc-bold">RETENTION OF TITLE:</span> <span class="tc-text">Property and title to the goods shall not pass to the Client until all sums, including interest or legal costs due or owing to the Seller, however arising, have been received by the Seller's bank and credited to the Seller's account.</span></div>
-      <div class="tc-line"><span class="tc-bold">INTELLECTUAL PROPERTY:</span> <span class="tc-text">All products delivered by the Seller, including related documentation, is and shall remain the exclusive property of the respective brand owners, and this for an unlimited period.</span></div>
-      <div class="tc-line"><span class="tc-bold">FORCE MAJEURE:</span> <span class="tc-text">All contracts and transactions are subject to force majeure.</span></div>
-      <div class="tc-line"><span class="tc-bold">JURIDICTIONS:</span> <span class="tc-text">All transactions and disputes will be governed by Indian Laws subject to Indian Courts.</span></div>
-      <div class="tc-line"><span class="tc-bold">DELAY IN PAYMENTS:</span> <span class="tc-text">Any delay in payment from the due date will attract an interest payment on the outstanding amount, which shall be calculated at 24% p.a from the due date till the date of payment.</span></div>
+      <div class="tc-line"><span class="tc-bold">GENERAL CONDITIONS:</span> <span class="tc-rest">All orders placed with the Seller are subject to these conditions and no other conditions shall apply, including those appearing in the Client's purchase order. The Seller and the Client will be referred to as the "Parties".</span></div>
+      <div class="tc-line"><span class="tc-bold">PRODUCTS:</span> <span class="tc-rest">Products presented in the Seller's catalogs or prospectus can be subject to modifications without prior notice due to technical or regulatory changes.</span></div>
+      <div class="tc-line"><span class="tc-bold">ORDERS:</span> <span class="tc-rest">Any purchase order from the Client is subject to a confirmation notice from the Seller. If no claim or change is requested within eight days from this notice, the buyer will be deemed to accept all of our general terms and conditions. Any cancellation of an accepted order will be subject to cancellation fees representing 50% of the total price of said order.</span></div>
+      <div class="tc-line"><span class="tc-bold">DELIVERY:</span> <span class="tc-rest">Delivery Lead Time would be calculated from the date of receipt of Advance/Letter of Credit as per Payment Terms. The Seller will endeavor to meet the estimated delivery times, but cannot accept any liability whatsoever for failure to do so. Risk of loss or damage passes to the Client as per Incoterms agreed.</span></div>
+      <div class="tc-line"><span class="tc-bold">RETENTION OF TITLE:</span> <span class="tc-rest">Property and title to the goods shall not pass to the Client until all sums due or owing to the Seller have been received by the Seller's bank and credited to the Seller's account.</span></div>
+      <div class="tc-line"><span class="tc-bold">INTELLECTUAL PROPERTY:</span> <span class="tc-rest">All products delivered by the Seller, including related documentation, is and shall remain the exclusive property of the respective brand owners, and this for an unlimited period.</span></div>
+      <div class="tc-line"><span class="tc-bold">FORCE MAJEURE:</span> <span class="tc-rest">All contracts and transactions are subject to force majeure.</span></div>
+      <div class="tc-line"><span class="tc-bold">JURISDICTION:</span> <span class="tc-rest">All transactions and disputes will be governed by Indian Laws subject to Indian Courts.</span></div>
+      <div class="tc-line"><span class="tc-bold">DELAY IN PAYMENTS:</span> <span class="tc-rest">Any delay in payment from the due date will attract an interest payment on the outstanding amount, calculated at 24% p.a from the due date till the date of payment.</span></div>
     </div>
   </div>
 
-  <br/>
-
   <!-- Authorised Signatory -->
-  <div class="remarks-info" style="margin-bottom:20px;">
+  <div class="remarks-info" style="margin-top:0;margin-bottom:0;">
     <div class="remarks-heading">Authorised Signatory</div>
     <table class="sig-table">
       <tr>
@@ -426,22 +541,213 @@
     </table>
   </div>
 
-  <!-- Registration footer -->
-  <div class="reg-footer">
-    <div class="reg-item"><div class="reg-label">PAN</div><div class="reg-val">AAWCA1979P</div></div>
-    <div class="reg-item"><div class="reg-label">IEC</div><div class="reg-val">AAWCA1979P</div></div>
-    <div class="reg-item"><div class="reg-label">CIN</div><div class="reg-val">U74999MH2021PTC371992</div></div>
-    <div class="reg-item"><div class="reg-label">TAN</div><div class="reg-val">MUMA66683B</div></div>
-    <div class="reg-item"><div class="reg-label">LEI</div><div class="reg-val">894500ZKA74X3IBD6C17</div></div>
-  </div>
+  <!-- Spacer: pushes reg section to bottom -->
+  <div style="flex:1;"></div>
 
-  <!-- Page footer -->
+  <!-- Registration Numbers — dynamic per entity -->
+  <div class="reg-footer" id="reg-footer">
+    <div><div class="reg-label">PAN</div><div class="reg-val">AAWCA1979P</div></div>
+    <div><div class="reg-label">IEC</div><div class="reg-val">AAWCA1979P</div></div>
+    <div><div class="reg-label">CIN</div><div class="reg-val">U74999MH2021PTC371992</div></div>
+    <div><div class="reg-label">TAN</div><div class="reg-val">MUMA66683B</div></div>
+    <div><div class="reg-label">LEI</div><div class="reg-val">894500ZKA74X3IBD6C17</div></div>
+  </div>
+  <hr style="width:100%; border:none; border-top:1px solid #EDF2F7; margin:0 0 8px 0;">
+
+  <!-- Page 2 Footer -->
   <div class="page-footer">
-    <p>This is a computer-generated document. No signature is required.</p>
+    <p>This is a computer - generated document. No signature is required.</p>
     <p>Page 2 of 2</p>
   </div>
 
 </div><!-- /page 2 -->
+</div><!-- /page-shadow 2 -->
 
+<script>
+/* ══════════════════════════════════════════
+   STATUS SWITCHER
+══════════════════════════════════════════ */
+const STATUS_CONFIG = {
+  draft:            { text: 'DRAFT',                cls: 'wm-draft',   pill: 'draft'    },
+  pending_approval: { text: 'PENDING FOR APPROVAL', cls: 'wm-pending', pill: 'pending'  },
+  approved:         { text: '',                     cls: '',           pill: 'approved' },
+  rejected:         { text: '',                     cls: '',           pill: 'rejected' },
+};
+
+function setStatus(status) {
+  const cfg = STATUS_CONFIG[status];
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  document.querySelector('.pill-' + cfg.pill).classList.add('active');
+  ['wm1', 'wm2'].forEach(id => {
+    const el = document.getElementById(id);
+    el.className = 'watermark';
+    if (cfg.text) {
+      el.classList.add(cfg.cls);
+      el.querySelector('span').textContent = cfg.text;
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  });
+}
+
+/* ══════════════════════════════════════════
+   ENTITY SWITCHER
+══════════════════════════════════════════ */
+const ENTITY_CONFIG = {
+
+  /* ─── India (IN) ─── */
+  in: {
+    sellerExtra:    '<span class="addr-bold">GSTIN</span> - 27AAWCA1979P1ZJ<br/><span class="addr-bold">FSSAI</span> - 11522998001279',
+    buyerExtra:     '<span class="addr-bold">GSTIN</span> - 27ABDFA7022N1ZC',
+    currency:       'INR',
+    mgR3C3Label:    'GST TREATMENT',
+    mgR3C3Value:    'Registered Business – Regular',
+    thTaxPct:       'GST%',
+    thTaxAmt:       'GST (INR)',
+    thTotal:        'Total (INR)',
+    tdDisc:         '0%',
+    tdTaxPct:       '0',
+    tdTaxAmt:       '0',
+    tdTotal:        '10,64,280.00',
+    tfootTotalTaxAmt: 'INR 0',
+    tfootTotalVal:  'INR 10,64,280.00',
+    tfootSubtotal:  'INR 10,64,280.00',
+    tfootDiscount:  '− INR 10,642.80',
+    tfootAdj:       '+ INR 362.80',
+    tfootGrandLabel:'Total with GST',
+    tfootGrandVal:  'INR 10,54,000.00',
+    tiw:            'Indian Rupee Ten Lakh Fifty-Four Thousand Only',
+    colWidths:      ['3%','20%','9%','13%','10%','5%','10%','0%','5%','9%','16%'],
+    regFooter:
+      '<div><div class="reg-label">PAN</div><div class="reg-val">AAWCA1979P</div></div>' +
+      '<div><div class="reg-label">IEC</div><div class="reg-val">AAWCA1979P</div></div>' +
+      '<div><div class="reg-label">CIN</div><div class="reg-val">U74999MH2021PTC371992</div></div>' +
+      '<div><div class="reg-label">TAN</div><div class="reg-val">MUMA66683B</div></div>' +
+      '<div><div class="reg-label">LEI</div><div class="reg-val">894500ZKA74X3IBD6C17</div></div>',
+  },
+
+  /* ─── UAE (AE) ─── */
+  ae: {
+    sellerExtra:    '<span class="addr-bold">TRN</span> - 100123456700003',
+    buyerExtra:     'Tax Treatment: VAT Registered',
+    currency:       'AED',
+    mgR3C3Label:    'PLACE OF SUPPLY',
+    mgR3C3Value:    'Dubai, UAE',
+    thTaxPct:       'VAT%',
+    thTaxAmt:       'VAT (AED)',
+    thTotal:        'Total (AED)',
+    tdDisc:         '2%',
+    tdTaxPct:       '5%',
+    tdTaxAmt:       'AED 21,122.24',
+    tdTotal:        '4,44,572.00',
+    tfootTotalTaxAmt: 'AED 21,122.24',
+    tfootTotalVal:  'AED 4,44,572.00',
+    tfootSubtotal:  'AED 4,26,712.00',
+    tfootDiscount:  '− AED 4,267.12',
+    tfootVat:       '+ AED 21,122.24',
+    tfootAdj:       '+ AED 145.12',
+    tfootGrandLabel:'Total with VAT',
+    tfootGrandVal:  'AED 4,43,712.24',
+    tiw:            'UAE Dirham Four Lakh Forty-Three Thousand Seven Hundred Twelve Only',
+    colWidths:      ['3%','17%','8%','11%','9%','5%','10%','7%','5%','8%','17%'],
+    regFooter:
+      '<div><div class="reg-label">TRN</div><div class="reg-val">100123456700003</div></div>' +
+      '<div><div class="reg-label">Trade License</div><div class="reg-val">CN-1234567</div></div>' +
+      '<div><div class="reg-label">LEI</div><div class="reg-val">894500ZKA74X3IBD6C17</div></div>',
+  },
+
+  /* ─── Sri Lanka (LK) ─── */
+  lk: {
+    sellerExtra:    '',
+    buyerExtra:     '',
+    currency:       'LKR',
+    mgR3C3Label:    'SHIPMENT NO.',
+    mgR3C3Value:    '114/25-26',
+    thTaxPct:       'Tax%',
+    thTaxAmt:       'Tax Amt',
+    thTotal:        'Total (LKR)',
+    tdDisc:         '0%',
+    tdTaxPct:       '0',
+    tdTaxAmt:       '0',
+    tdTotal:        '1,59,64,200.00',
+    tfootTotalTaxAmt: '0',
+    tfootTotalVal:  'LKR 1,59,64,200.00',
+    tfootSubtotal:  'LKR 1,59,64,200.00',
+    tfootDiscount:  '− LKR 1,59,642.00',
+    tfootShipping:  '+ LKR 25,000.00',
+    tfootAdj:       '+ LKR 4,842.00',
+    tfootGrandLabel:'Grand Total',
+    tfootGrandVal:  'LKR 1,58,34,400.00',
+    tiw:            'Sri Lanka Rupee One Crore Fifty-Eight Lakh Thirty-Four Thousand Four Hundred Only',
+    colWidths:      ['3%','20%','9%','13%','10%','5%','10%','0%','5%','9%','16%'],
+    regFooter:
+      '<div><div class="reg-label">BR No.</div><div class="reg-val">PV 12345</div></div>' +
+      '<div><div class="reg-label">VAT No.</div><div class="reg-val">114-001-2345</div></div>' +
+      '<div><div class="reg-label">LEI</div><div class="reg-val">894500ZKA74X3IBD6C17</div></div>',
+  }
+};
+
+function setEntity(entity) {
+  const cfg = ENTITY_CONFIG[entity];
+
+  /* 1. Body class */
+  document.body.className = document.body.className
+    .replace(/\bentity-\w+\b/g, '').trim() + ' entity-' + entity;
+
+  /* 2. Entity pill */
+  document.querySelectorAll('.epill').forEach(p => p.classList.remove('active'));
+  document.querySelector('.epill-' + entity).classList.add('active');
+
+  /* 3. Address blocks */
+  document.getElementById('seller-extra').innerHTML = cfg.sellerExtra;
+  document.getElementById('buyer-extra').innerHTML  = cfg.buyerExtra;
+
+  /* 4. Meta grid */
+  document.getElementById('mg-currency').textContent    = cfg.currency;
+  document.getElementById('mg-r3c3-label').textContent  = cfg.mgR3C3Label;
+  document.getElementById('mg-r3c3-value').textContent  = cfg.mgR3C3Value;
+
+  /* 5. Table headers */
+  document.getElementById('th-tax-pct').textContent = cfg.thTaxPct;
+  document.getElementById('th-tax-amt').textContent = cfg.thTaxAmt;
+  document.getElementById('th-total').textContent   = cfg.thTotal;
+
+  /* 6. Table body row */
+  document.getElementById('td-disc').textContent    = cfg.tdDisc;
+  document.getElementById('td-tax-pct').textContent = cfg.tdTaxPct;
+  document.getElementById('td-tax-amt').textContent = cfg.tdTaxAmt;
+  document.getElementById('td-total').textContent   = cfg.tdTotal;
+
+  /* 7. Tfoot totals row */
+  document.getElementById('tfoot-total-taxamt').textContent = cfg.tfootTotalTaxAmt;
+  document.getElementById('tfoot-total-val').textContent    = cfg.tfootTotalVal;
+
+  /* 8. Summary rows */
+  document.getElementById('tfoot-subtotal').textContent    = cfg.tfootSubtotal;
+  document.getElementById('tfoot-discount').textContent    = cfg.tfootDiscount;
+  document.getElementById('tfoot-adj').textContent         = cfg.tfootAdj;
+  document.getElementById('tfoot-grand-label').textContent = cfg.tfootGrandLabel;
+  document.getElementById('tfoot-grand-val').textContent   = cfg.tfootGrandVal;
+
+  /* 9. Entity-specific rows */
+  if (cfg.tfootVat)      document.getElementById('tfoot-vat').textContent      = cfg.tfootVat;
+  if (cfg.tfootShipping) document.getElementById('tfoot-shipping').textContent = cfg.tfootShipping;
+
+  /* 10. Total in words */
+  document.getElementById('tiw-text').textContent = cfg.tiw;
+
+  /* 11. Colgroup widths */
+  ['col1','col2','col3','col4','col5','col6','col7','col8','col9','col10','col11']
+    .forEach((id, i) => { document.getElementById(id).style.width = cfg.colWidths[i]; });
+
+  /* 12. Reg footer */
+  document.getElementById('reg-footer').innerHTML = cfg.regFooter;
+}
+
+/* ── Defaults ── */
+setStatus('draft');
+setEntity('in');
+</script>
 </body>
 </html>
