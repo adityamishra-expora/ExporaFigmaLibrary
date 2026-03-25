@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Sales Invoice – TAEXP25260086</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ── Page shell ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #D1D5DB;
+      font-family: 'Inter', Arial, sans-serif;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* ── A4 paper ── */
+    .page {
+      width: 794px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      padding: 48px 44px 40px 44px;
+      position: relative;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ── Fixed header (rendered statically at top of each page) ── */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #EDF2F7;
+    }
+    .doc-title-line { font-weight: 700; font-size: 20px; color: #1A202C; }
+    .doc-date-line  { font-weight: 500; font-size: 14px; color: #4A5568; margin-top: 4px; }
+    .doc-logo-block { text-align: right; }
+    .doc-logo-name  { font-size: 18px; font-weight: 800; color: #1B2A6B; letter-spacing: 0.08em; }
+    .doc-entity     { font-size: 13px; color: #4A5568; font-weight: 500; margin-top: 2px; }
+    .logo-x         { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
+    .logo-x svg     { width: 20px; height: 20px; color: #1B2A6B; }
+
+    /* ── Lavender ID bar ── */
+    .order-heading {
+      background-color: #DBE0FC;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .order-number { color: #1A202C; font-size: 15px; font-weight: 700; line-height: 18px; }
+    .ref-id       { color: #1A202C; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; }
+
+    /* ── Invoice meta row ── */
+    .invoice-meta {
+      display: flex;
+      justify-content: space-between;
+      border: 1px solid #EDF2F7;
+      border-top: none;
+      padding: 8px 12px;
+      background-color: #FAFAFA;
+    }
+    .invoice-meta-cell { display: flex; flex-direction: column; }
+    .meta-label {
+      color: #718096; font-size: 9px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px;
+    }
+    .meta-value { color: #1A202C; font-size: 11px; font-weight: 600; line-height: 16px; }
+
+    /* ── Address block ── */
+    .address-wrapper { border: 1px solid #EDF2F7; border-top: none; padding: 12px; }
+    .address-row {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #EDF2F7;
+    }
+    .address-col { flex: 1; margin-right: 20px; }
+    .address-col:last-child { margin-right: 0; }
+    .addr-type  { color: #344054; font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+    .addr-text  { color: #1A202C; font-size: 11px; font-weight: 300; line-height: 18px; }
+    .addr-bold  { font-weight: 600; }
+    .info-row   { display: flex; gap: 32px; }
+    .info-cell  { display: flex; flex-direction: column; }
+    .info-type  { color: #718096; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+    .info-val   { color: #1A202C; font-size: 11px; font-weight: 300; }
+
+    /* ── Product table ── */
+    .product-table-wrap { margin-top: 16px; }
+    table { width: 100%; border: 1px solid #EDF2F7; border-collapse: collapse; }
+    thead { background-color: #DBE0FC; }
+    th {
+      font-size: 11px; color: #1A202C; font-weight: 600;
+      line-height: 15px; padding: 9px 10px; text-align: left;
+    }
+    th.r { text-align: right; }
+    td {
+      font-size: 11px; color: #2D3748; font-weight: 300;
+      line-height: 16px; padding: 10px; border: 1px solid #EDF2F7;
+    }
+    td.r  { text-align: right; }
+    td.c  { text-align: center; }
+    tfoot td { font-size: 11px; padding: 8px 10px; border: 1px solid #EDF2F7; }
+    .tfoot-label { text-align: right; font-weight: 600; color: #4A5568; }
+    .tfoot-total { text-align: right; font-weight: 700; font-size: 13px; color: #1A202C; white-space: nowrap; }
+    .tfoot-sub   { text-align: right; font-weight: 600; color: #4A5568; font-size: 11px; white-space: nowrap; }
+
+    /* ── Remark boxes ── */
+    .remarks-info { border-radius: 4px; border: 1px solid #EDF2F7; margin-bottom: 12px; }
+    .remarks-heading {
+      background-color: #EDF2F7; color: #1A202C; font-size: 11px;
+      font-weight: 600; line-height: 14px; padding: 7px 10px;
+    }
+    .remarks-body  { padding: 8px 10px; }
+    .remarks-text  { color: #2D3748; font-size: 11px; font-weight: 300; line-height: 18px; }
+    .remarks-italic{ font-style: italic; font-weight: 600; color: #2D3748; font-size: 12px; }
+
+    /* ── Items in total / words row ── */
+    .items-line { padding: 4px 0 8px 0; font-size: 11px; color: #4A5568; }
+    .items-line strong { color: #1A202C; }
+
+    /* ── Bank details ── */
+    .bank-row { display: flex; gap: 24px; padding: 8px 10px; }
+    .bank-cell {}
+    .bank-type  { color: #344054; font-size: 10px; font-weight: 600; margin-bottom: 2px; }
+    .bank-val   { color: #1A202C; font-size: 11px; font-weight: 300; }
+
+    /* ── T&C ── */
+    .tc-line { margin-bottom: 7px; font-size: 11px; line-height: 16px; }
+    .tc-bold { font-weight: 600; color: #2D3748; }
+    .tc-text { font-weight: 300; color: #2D3748; }
+
+    /* ── Signatory ── */
+    .sig-table { width: 100%; border-collapse: collapse; }
+    .sig-cell { width: 50%; padding: 12px; vertical-align: top; }
+    .sig-label { font-size: 10px; font-weight: 600; color: #718096; }
+    .sig-name  { margin-top: 4px; font-size: 11px; font-weight: 400; color: #2D3748; }
+
+    /* ── Page footer bar ── */
+    .page-footer {
+      border-top: 1px solid #EDF2F7; margin-top: 20px;
+      padding-top: 8px; display: flex; justify-content: space-between;
+    }
+    .page-footer p { font-size: 9.5px; color: #718096; }
+
+    /* ── Reg footer (page 2 bottom) ── */
+    .reg-footer { display: flex; gap: 28px; margin-bottom: 16px; }
+    .reg-item {}
+    .reg-label { font-size: 9px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.04em; }
+    .reg-val   { font-size: 10px; color: #374151; font-weight: 500; }
+
+    /* ── Page 2 label ── */
+    .page2-label {
+      font-size: 9px; font-weight: 700; color: #9CA3AF;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      text-align: center; margin-bottom: 16px;
+      padding-bottom: 10px; border-bottom: 1px solid #EDF2F7;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 1
+═══════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- Fixed header (page 1) -->
+  <div class="doc-header">
+    <div>
+      <div class="doc-title-line">Sales Invoice</div>
+      <div class="doc-date-line">Invoice Date: 17-Mar-26</div>
+    </div>
+    <div class="doc-logo-block">
+      <div class="logo-x">
+        <svg viewBox="0 0 22 22" fill="none"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <span class="doc-logo-name">EXPORA</span>
+      </div>
+      <div class="doc-entity">Tradearch Market Platforms Ltd.</div>
+    </div>
+  </div>
+
+  <!-- Lavender ID bar -->
+  <div class="order-heading">
+    <div class="order-number">Invoice No: TAEXP25260086</div>
+    <div class="ref-id">Ref PO: 4148</div>
+  </div>
+
+  <!-- Invoice meta row -->
+  <div class="invoice-meta">
+    <div class="invoice-meta-cell">
+      <div class="meta-label">Invoice Date</div>
+      <div class="meta-value">17-Mar-26</div>
+    </div>
+    <div class="invoice-meta-cell">
+      <div class="meta-label">Terms</div>
+      <div class="meta-value">Advance</div>
+    </div>
+    <div class="invoice-meta-cell">
+      <div class="meta-label">Due Date</div>
+      <div class="meta-value">17-Mar-26</div>
+    </div>
+    <div class="invoice-meta-cell">
+      <div class="meta-label">P.O. #</div>
+      <div class="meta-value">4148</div>
+    </div>
+    <div class="invoice-meta-cell">
+      <div class="meta-label">Final Destination</div>
+      <div class="meta-value">Maharashtra (27)</div>
+    </div>
+    <div class="invoice-meta-cell">
+      <div class="meta-label">Inco Terms</div>
+      <div class="meta-value">FOR</div>
+    </div>
+    <div class="invoice-meta-cell">
+      <div class="meta-label">Vehicle No</div>
+      <div class="meta-value">MH30AB4723</div>
+    </div>
+  </div>
+
+  <!-- Seller / Buyer / Ship To -->
+  <div class="address-wrapper">
+    <div class="address-row">
+      <div class="address-col">
+        <div class="addr-type">SELLER</div>
+        <div class="addr-text">
+          <span class="addr-bold">Tradearch Market Platforms Pvt Ltd,</span><br/>
+          C-301, Neelkanth Business Park, Sadguru<br/>
+          Nagar, Vidyavihar West, Mumbai-400086,<br/>
+          Maharashtra, India.<br/>
+          <span class="addr-bold">GSTIN</span> - 27AAWCA1979P1ZJ<br/>
+          <span class="addr-bold">FSSAI</span> - 11522998001279
+        </div>
+      </div>
+      <div class="address-col">
+        <div class="addr-type">BUYER (BILL TO)</div>
+        <div class="addr-text">
+          <span class="addr-bold">Agri Business Corporation,</span><br/>
+          Plot No. 42, Sector S.F. block C galla no.3,<br/>
+          New Monda Market CIDCO,<br/>
+          Nanded, 431603 Maharashtra,<br/>
+          India.<br/>
+          <span class="addr-bold">GSTIN</span> - 27ABDFA7022N1ZC
+        </div>
+      </div>
+      <div class="address-col">
+        <div class="addr-type">SHIP TO</div>
+        <div class="addr-text">
+          Agri Business Corporation,<br/>
+          Plot No. 42, Sector S.F. block C galla no.3,<br/>
+          New Monda Market CIDCO,<br/>
+          Nanded, 431603 Maharashtra,<br/>
+          India.
+        </div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-cell">
+        <div class="info-type">ATTN</div>
+        <div class="info-val">Mr. Ram Jha</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-type">PAYMENT TERMS</div>
+        <div class="info-val">Advance</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-type">INCO TERMS</div>
+        <div class="info-val">FOR</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-type">CURRENCY</div>
+        <div class="info-val">INR</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product table -->
+  <div class="product-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26px;">#</th>
+          <th>Product Description</th>
+          <th>HSN Code</th>
+          <th>Delivery Date</th>
+          <th class="r">Quantity</th>
+          <th>UOM</th>
+          <th class="r">Unit Price</th>
+          <th class="r">GST%</th>
+          <th class="r">GST (INR)</th>
+          <th class="r">Total (INR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c">1</td>
+          <td>Pigeon Peas - Whole<br/><span style="font-size:10px;color:#718096;">521 BAGS</span></td>
+          <td class="c">07136000</td>
+          <td class="c">20-Mar-26</td>
+          <td class="r">25,340.00</td>
+          <td>Kgs</td>
+          <td class="r">42.00</td>
+          <td class="r">0</td>
+          <td class="r">—</td>
+          <td class="r">10,64,280.00</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" class="tfoot-label">Total</td>
+          <td class="r" style="font-weight:600;">25,340.00</td>
+          <td></td><td></td><td></td>
+          <td class="r" style="font-weight:600;">INR —</td>
+          <td class="r" style="font-weight:600;">INR 10,64,280.00</td>
+        </tr>
+        <tr>
+          <td colspan="9" class="tfoot-label" style="font-size:11px;">Sub Total</td>
+          <td class="tfoot-sub">INR 10,64,280.00</td>
+        </tr>
+        <tr>
+          <td colspan="9" class="tfoot-label" style="font-size:12px;font-weight:700;color:#1A202C;">Total with GST</td>
+          <td class="tfoot-total">INR 10,64,280.00</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <br/>
+
+  <!-- Items in Total -->
+  <div class="items-line">Items in Total: <strong>25,340.00</strong></div>
+
+  <!-- Total in Words -->
+  <div class="remarks-info">
+    <div class="remarks-heading">Total In Words</div>
+    <div class="remarks-body">
+      <span class="remarks-italic">Indian Rupee Ten Lakh Sixty-Four Thousand Two Hundred Eighty Only</span>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="remarks-info">
+    <div class="remarks-heading">Notes</div>
+    <div class="remarks-body">
+      <span class="remarks-text">Delivery at bonded warehouse. Customer will take care of transportation, Loading and Unloading.</span>
+    </div>
+  </div>
+
+  <br/>
+
+  <!-- Bank Details -->
+  <div class="remarks-info">
+    <div class="remarks-heading">Bank Details</div>
+    <div class="bank-row">
+      <div class="bank-cell"><div class="bank-type">BANK NAME</div><div class="bank-val">Canara Bank</div></div>
+      <div class="bank-cell"><div class="bank-type">ACCOUNT TYPE</div><div class="bank-val">OD Account</div></div>
+      <div class="bank-cell"><div class="bank-type">ACCOUNT NO.</div><div class="bank-val">125003231886</div></div>
+      <div class="bank-cell"><div class="bank-type">IFSC CODE</div><div class="bank-val">CNRB0001589</div></div>
+      <div class="bank-cell"><div class="bank-type">SWIFT CODE</div><div class="bank-val">CNRBINBBBFD</div></div>
+    </div>
+  </div>
+
+  <!-- Page footer -->
+  <div class="page-footer">
+    <p>This is a computer-generated document. No signature is required.</p>
+    <p>Page 1 of 2</p>
+  </div>
+
+</div><!-- /page 1 -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 2
+═══════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- Header page 2: logo only -->
+  <div class="doc-header">
+    <div></div>
+    <div class="doc-logo-block">
+      <div class="logo-x">
+        <svg viewBox="0 0 22 22" fill="none"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <span class="doc-logo-name">EXPORA</span>
+      </div>
+      <div class="doc-entity">Tradearch Market Platforms Ltd.</div>
+    </div>
+  </div>
+
+  <!-- Terms & Conditions -->
+  <div class="remarks-info" style="margin-bottom:16px;">
+    <div class="remarks-heading">Terms &amp; Conditions</div>
+    <div class="remarks-body">
+      <div class="tc-line"><span class="tc-bold">GENERAL CONDITIONS:</span> <span class="tc-text">All orders placed with the Seller are subject to these conditions and no other conditions shall apply, including those appearing in the Client's purchase order. The Seller and the Client will be referred to as the "Parties".</span></div>
+      <div class="tc-line"><span class="tc-bold">PRODUCTS:</span> <span class="tc-text">Products presented in the Seller's catalogs or prospectus can be subject to modifications without prior notice due to technical or regulatory changes.</span></div>
+      <div class="tc-line"><span class="tc-bold">ORDERS:</span> <span class="tc-text">Any purchase order from the Client is subject to a confirmation notice from the Seller. If no claim or change is requested within eight days from this notice, the buyer will be deemed to accept all of our general terms and conditions as well as specific terms of the offer. Any cancellation of a purchase order or of an accepted offer will be subject to cancellation fees representing 50% of the total price of said order.</span></div>
+      <div class="tc-line"><span class="tc-bold">DELIVERY:</span> <span class="tc-text">Delivery Lead Time would be calculated from the date of receipt of Advance/Letter of Credit as per Payment Terms. The Seller will endeavor to meet the estimated delivery times, but cannot accept any liability whatsoever for failure to do so. Risk of loss or of damage to any goods passes to the Client as per transfer of Title and Risk as per Incoterms agreed.</span></div>
+      <div class="tc-line"><span class="tc-bold">RETENTION OF TITLE:</span> <span class="tc-text">Property and title to the goods shall not pass to the Client until all sums, including interest or legal costs due or owing to the Seller, however arising, have been received by the Seller's bank and credited to the Seller's account.</span></div>
+      <div class="tc-line"><span class="tc-bold">INTELLECTUAL PROPERTY:</span> <span class="tc-text">All products delivered by the Seller, including related documentation, is and shall remain the exclusive property of the respective brand owners, and this for an unlimited period.</span></div>
+      <div class="tc-line"><span class="tc-bold">FORCE MAJEURE:</span> <span class="tc-text">All contracts and transactions are subject to force majeure.</span></div>
+      <div class="tc-line"><span class="tc-bold">JURIDICTIONS:</span> <span class="tc-text">All transactions and disputes will be governed by Indian Laws subject to Indian Courts.</span></div>
+      <div class="tc-line"><span class="tc-bold">DELAY IN PAYMENTS:</span> <span class="tc-text">Any delay in payment from the due date will attract an interest payment on the outstanding amount, which shall be calculated at 24% p.a from the due date till the date of payment.</span></div>
+    </div>
+  </div>
+
+  <br/>
+
+  <!-- Authorised Signatory -->
+  <div class="remarks-info" style="margin-bottom:20px;">
+    <div class="remarks-heading">Authorised Signatory</div>
+    <table class="sig-table">
+      <tr>
+        <td class="sig-cell">
+          <div class="sig-label">PREPARED BY</div>
+          <div class="sig-name">Ram Jha</div>
+        </td>
+        <td class="sig-cell" style="text-align:right;">
+          <div class="sig-label">APPROVED BY</div>
+          <div class="sig-name">Aashima Kapoor</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Registration footer -->
+  <div class="reg-footer">
+    <div class="reg-item"><div class="reg-label">PAN</div><div class="reg-val">AAWCA1979P</div></div>
+    <div class="reg-item"><div class="reg-label">IEC</div><div class="reg-val">AAWCA1979P</div></div>
+    <div class="reg-item"><div class="reg-label">CIN</div><div class="reg-val">U74999MH2021PTC371992</div></div>
+    <div class="reg-item"><div class="reg-label">TAN</div><div class="reg-val">MUMA66683B</div></div>
+    <div class="reg-item"><div class="reg-label">LEI</div><div class="reg-val">894500ZKA74X3IBD6C17</div></div>
+  </div>
+
+  <!-- Page footer -->
+  <div class="page-footer">
+    <p>This is a computer-generated document. No signature is required.</p>
+    <p>Page 2 of 2</p>
+  </div>
+
+</div><!-- /page 2 -->
+
+</body>
+</html>
