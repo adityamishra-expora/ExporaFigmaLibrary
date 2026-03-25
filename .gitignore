@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+*.env
+
+# Figma image cache (large binary assets — regenerate with setup scripts)
+# Uncomment the lines below to EXCLUDE images from the repo (keeps it lightweight).
+# To include images, leave these commented out.
+#data/variants/
+#data/screen_frames/
+#data/screen_pages/
+#data/component_previews/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
