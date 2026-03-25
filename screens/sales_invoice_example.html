@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <title>Invoice – INV/25-26/0086</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -26,7 +26,12 @@
 
     body:not(.entity-ae) .ae-only-tr { display: none !important; }
     body:not(.entity-lk) .lk-only-tr { display: none !important; }
-    body:not(.entity-ae) .ae-disc    { display: none !important; }
+    body:not(.entity-ae) .ae-disc    {
+      width: 0 !important; max-width: 0 !important;
+      padding: 0 !important; overflow: hidden;
+      border-left: none !important; border-right: none !important;
+      font-size: 0;
+    }
 
     /* ── Status + Entity switcher bar ── */
     .status-bar {
@@ -151,7 +156,7 @@
     table.products th {
       font-size: 10px; color: #1A202C; font-weight: 600;
       line-height: 13px; padding: 8px 6px;
-      white-space: nowrap; overflow: hidden; vertical-align: middle;
+      white-space: normal; overflow: hidden; vertical-align: middle;
     }
     table.products th.r { text-align: right; }
     table.products th.c { text-align: center; }
@@ -174,7 +179,7 @@
       border: 1px solid #EDF2F7; border-top: none;
     }
     .tiw-label { font-size: 10px; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; flex-shrink: 0; }
-    .tiw-text  { font-size: 12px; font-weight: 600; color: #1A202C; font-style: italic; line-height: 16px; text-align: right; }
+    .tiw-text  { font-size: 12px; font-weight: 700; color: #1A202C; line-height: 16px; text-align: right; }
 
     /* ── Remark boxes ── */
     .remarks-info { border-radius: 4px; border: 1px solid #EDF2F7; margin-top: 12px; }
@@ -248,9 +253,9 @@
     </div>
     <div class="logo-block">
       <div style="display:flex;align-items:center;justify-content:flex-end;">
-        <img src="https://expora-rfq.s3.ap-south-1.amazonaws.com/expora_logo.png" style="height:28px;" />
+        <img src="../assets/expora-logo-only.png" style="height:28px;" />
       </div>
-      <div class="entity-name">Tradearch Market Platforms Ltd.</div>
+      <div class="entity-name" id="entity-name-p1">Tradearch Market Platforms Ltd.</div>
     </div>
   </div>
 
@@ -502,9 +507,9 @@
     <div></div>
     <div class="logo-block">
       <div style="display:flex;align-items:center;justify-content:flex-end;">
-        <img src="https://expora-rfq.s3.ap-south-1.amazonaws.com/expora_logo.png" style="height:28px;" />
+        <img src="../assets/expora-logo-only.png" style="height:28px;" />
       </div>
-      <div class="entity-name">Tradearch Market Platforms Ltd.</div>
+      <div class="entity-name" id="entity-name-p2">Tradearch Market Platforms Ltd.</div>
     </div>
   </div>
 
@@ -598,6 +603,7 @@ const ENTITY_CONFIG = {
 
   /* ─── India (IN) ─── */
   in: {
+    entityName:     'Tradearch Market Platforms Ltd.',
     sellerExtra:    '<span class="addr-bold">GSTIN</span> - 27AAWCA1979P1ZJ<br/><span class="addr-bold">FSSAI</span> - 11522998001279',
     buyerExtra:     '<span class="addr-bold">GSTIN</span> - 27ABDFA7022N1ZC',
     currency:       'INR',
@@ -618,7 +624,7 @@ const ENTITY_CONFIG = {
     tfootGrandLabel:'Total with GST',
     tfootGrandVal:  'INR 10,54,000.00',
     tiw:            'Indian Rupee Ten Lakh Fifty-Four Thousand Only',
-    colWidths:      ['3%','20%','9%','13%','10%','5%','10%','0%','5%','9%','16%'],
+    colWidths:      ['3%','14%','10%','13%','10%','5%','10%','0%','6%','10%','19%'],
     regFooter:
       '<div><div class="reg-label">PAN</div><div class="reg-val">AAWCA1979P</div></div>' +
       '<div><div class="reg-label">IEC</div><div class="reg-val">AAWCA1979P</div></div>' +
@@ -629,6 +635,7 @@ const ENTITY_CONFIG = {
 
   /* ─── UAE (AE) ─── */
   ae: {
+    entityName:     'Arha Platforms General Trading LLC',
     sellerExtra:    '<span class="addr-bold">TRN</span> - 100123456700003',
     buyerExtra:     'Tax Treatment: VAT Registered',
     currency:       'AED',
@@ -650,7 +657,7 @@ const ENTITY_CONFIG = {
     tfootGrandLabel:'Total with VAT',
     tfootGrandVal:  'AED 4,43,712.24',
     tiw:            'UAE Dirham Four Lakh Forty-Three Thousand Seven Hundred Twelve Only',
-    colWidths:      ['3%','17%','8%','11%','9%','5%','10%','7%','5%','8%','17%'],
+    colWidths:      ['3%','11%','10%','11%','7%','5%','8%','6%','6%','14%','19%'],
     regFooter:
       '<div><div class="reg-label">TRN</div><div class="reg-val">100123456700003</div></div>' +
       '<div><div class="reg-label">Trade License</div><div class="reg-val">CN-1234567</div></div>' +
@@ -659,6 +666,7 @@ const ENTITY_CONFIG = {
 
   /* ─── Sri Lanka (LK) ─── */
   lk: {
+    entityName:     'Aspirarch Lanka (Pvt) Ltd',
     sellerExtra:    '',
     buyerExtra:     '',
     currency:       'LKR',
@@ -680,7 +688,7 @@ const ENTITY_CONFIG = {
     tfootGrandLabel:'Grand Total',
     tfootGrandVal:  'LKR 1,58,34,400.00',
     tiw:            'Sri Lanka Rupee One Crore Fifty-Eight Lakh Thirty-Four Thousand Four Hundred Only',
-    colWidths:      ['3%','20%','9%','13%','10%','5%','10%','0%','5%','9%','16%'],
+    colWidths:      ['3%','14%','10%','13%','10%','5%','10%','0%','6%','10%','19%'],
     regFooter:
       '<div><div class="reg-label">BR No.</div><div class="reg-val">PV 12345</div></div>' +
       '<div><div class="reg-label">VAT No.</div><div class="reg-val">114-001-2345</div></div>' +
@@ -702,6 +710,10 @@ function setEntity(entity) {
   /* 3. Address blocks */
   document.getElementById('seller-extra').innerHTML = cfg.sellerExtra;
   document.getElementById('buyer-extra').innerHTML  = cfg.buyerExtra;
+
+  /* 3a. Entity name in logo block (both pages) */
+  document.getElementById('entity-name-p1').textContent = cfg.entityName;
+  document.getElementById('entity-name-p2').textContent = cfg.entityName;
 
   /* 4. Meta grid */
   document.getElementById('mg-currency').textContent    = cfg.currency;
